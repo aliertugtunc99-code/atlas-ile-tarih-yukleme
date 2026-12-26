@@ -7,7 +7,7 @@ N = int(SR * SURE); T = np.arange(N) / SR; R = np.random.default_rng(12)
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 def koy(h, bas, s, g=1.):
-    i = int(bas * SR); s = s[:max(0, N - i)]; h[i:i + len(s)] += s * g
+    i = max(0, int(bas * SR)); s = s[:max(0, N - i)]; h[i:i + len(s)] += s * g
 
 def tel(m, sn, parlak=.5):
     """Karplus-Strong: gercekci tel tinisi. Kesirli gecikme akordu tutturur."""
