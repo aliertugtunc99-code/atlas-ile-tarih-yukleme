@@ -144,14 +144,14 @@ KOD = KAYNAK.split("bolum basi ---\n", 1)[1].split("# --- ekranda akan bolum son
 BOYA = re.compile(r'(?P<y>""".*?"""|#.*)|(?P<k>\b(?:def|return|for|in|range)\b)|(?P<s>\b\d+\.?\d*\b)|(?P<f>\b\w+(?=\())')
 RENK = {"y": (120, 125, 150), "k": (255, 110, 190), "s": (255, 200, 130), "f": (130, 225, 255)}
 
-def panel(im, t):
-    y0, satir_h, gorunur = PANEL * OLCEK, 36, 15
+def panel(im, t, kod=KOD, ad="lale.py", sure=SURE, gorunur=15):
+    y0, satir_h = PANEL * OLCEK, 36
     ust = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ust)
     d.rectangle((0, y0, 1080, 1920), fill=(5, 4, 12, 225))
     d.line((0, y0, 1080, y0), fill=(255, 90, 175, 150), width=2)
-    d.text((44, y0 + 18), "lale.py", font=FONT, fill=(255, 140, 205, 255))
-    n = int(len(KOD) * min(1, (t + .5) / (SURE - .6)))
-    satirlar = KOD[:n].split("\n"); bas = max(0, len(satirlar) - gorunur); cw = FONT.getlength("m")
+    d.text((44, y0 + 18), ad, font=FONT, fill=(255, 140, 205, 255))
+    n = int(len(kod) * min(1, (t + .5) / (sure - .6)))
+    satirlar = kod[:n].split("\n"); bas = max(0, len(satirlar) - gorunur); cw = FONT.getlength("m")
     for i, s in enumerate(satirlar[bas:]):
         y = y0 + 66 + i * satir_h
         d.text((44, y), f"{bas + i + 1:3d}", font=FONT, fill=(80, 78, 110, 255))
